@@ -41,7 +41,7 @@ const Sections = {
       <div class="container">
         <div class="card journal-page">
           <div class="washi-tape"></div>
-          <h2 class="font-hand text-2xl mb-20" style="text-align: center; border-bottom: 2px solid var(--soft-blue); padding-bottom: 10px;">${config.title}</h2>
+          <h2 class="font-hand text-2xl mb-10" style="text-align: center; border-bottom: 2px solid var(--soft-blue); padding-bottom: 10px;">${config.title}</h2>
           <div class="letter-content" id="typed-letter"></div>
           <p class="text-right mt-20 font-hand italic" style="font-size: 1.4rem">${config.footer}</p>
         </div>

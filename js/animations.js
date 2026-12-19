@@ -63,11 +63,16 @@ const Animations = {
   },
 
   createFloatingDecor() {
-    const items = ["❤️", "✨", "🌸", "⭐"];
+    const items = ["❤️", "✨", "🌸", "⭐", "🎈"];
     setInterval(() => {
+      // Decor only floats on the opening (first) screen
+      const active = document.querySelector(".section.active");
+      if (!active || active.id !== "opening") return;
+
       const item = document.createElement("div");
       item.className = "floating-item";
-      item.textContent = items[Math.floor(Math.random() * items.length)];
+      // On the opening screen, always show balloons; elsewhere pick randomly
+      item.textContent = active.id === "opening" ? "🎈" : items[Math.floor(Math.random() * items.length)];
       item.style.left = Math.random() * 100 + "vw";
       item.style.bottom = "-30px";
       item.style.opacity = String(0.4 + Math.random() * 0.4);

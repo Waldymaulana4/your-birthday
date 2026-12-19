@@ -47,7 +47,9 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  /* flex-start (with auto margins on .container) keeps the top reachable
+     when section content overflows, so long text like the letter can scroll. */
+  justify-content: flex-start;
   padding: 20px;
   text-align: center;
   opacity: 0;
@@ -68,7 +70,7 @@ body {
 .container {
   max-width: 700px;
   width: 100%;
-  margin: 0 auto;
+  margin: auto 0; /* safe centering: collapses when content overflows */
   position: relative;
   z-index: 2;
 }
@@ -129,6 +131,8 @@ body {
   text-align: left;
   white-space: pre-wrap;
   margin-top: 15px;
+  min-height: 300px;
+  overflow: visible;
 }
 
 /* Typography */

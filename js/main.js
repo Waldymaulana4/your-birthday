@@ -171,7 +171,9 @@ function updateBackButton() {
 function replayAll() {
   if (typeof Gallery !== "undefined") Gallery.close();
   if (typeof Cake !== "undefined") Cake.reset();
-  if (typeof Music !== "undefined") Music.reset();
+
+  // Music state is intentionally preserved: replay does not restart
+  // the audio; it keeps playing/paused as before.
 
   // Reset the "Maybe Later" interaction
   laterClickCount = 0;
